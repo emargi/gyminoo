@@ -1,0 +1,110 @@
+/* ============================================================
+   Gymino — design tokens
+   World: a gym at night. Deep indigo room, steel and glass,
+   one warm sodium light, one green LED.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* --- neutral ramp, tinted toward indigo ------------------- */
+  --ink-1000: #05070f;
+  --ink-950: #080c1b;
+  --ink-900: #0c1226;
+  --ink-850: #111931;
+  --ink-800: #17203c;
+  --ink-750: #1d2848;
+  --ink-700: #243052;
+
+  /* --- text roles (three, not ten) -------------------------- */
+  --text-1: #edf0fa;
+  --text-2: #aeb8d4;
+  --text-3: #7b87a4;
+
+  /* --- brand: taken from the logo --------------------------- */
+  --brand: #ff7a45;
+  --brand-soft: #ff9166;
+  --brand-dim: #c9552a;
+  --brand-ink: #1b0d05;
+
+  /* semantic only */
+  --ok: #2fd08a;
+  --ok-dim: #1c8a5c;
+  --warn: #f5b544;
+  --danger: #ff6b6b;
+  --violet: #7c5cff;
+
+  /* --- glass material --------------------------------------- */
+  --glass-1: rgba(255, 255, 255, 0.045);
+  --glass-2: rgba(255, 255, 255, 0.075);
+  --glass-3: rgba(255, 255, 255, 0.115);
+  --glass-4: rgba(255, 255, 255, 0.16);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-2: rgba(255, 255, 255, 0.15);
+  --hairline-3: rgba(255, 255, 255, 0.24);
+  --blur: 22px;
+  --blur-sm: 14px;
+
+  /* --- radii (nested: inner = outer - padding) -------------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-2xl: 34px;
+
+  /* --- spacing, 4px grid ------------------------------------ */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 48px;
+  --s-10: 64px;
+  --s-11: 80px;
+
+  /* --- elevation: on dark, depth is surface + hairline ------ */
+  --lift-1: 0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 16px 32px -24px rgba(0, 0, 0, 0.9);
+  --lift-2: 0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 28px 56px -32px rgba(0, 0, 0, 0.95);
+  --lift-3: 0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 40px 80px -40px rgba(0, 0, 0, 1);
+
+  /* --- type ------------------------------------------------- */
+  --font: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-21: 21px;
+  --fs-26: 26px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --fs-52: 52px;
+
+  /* --- motion ----------------------------------------------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 140ms;
+  --t-base: 220ms;
+  --t-slow: 420ms;
+
+  /* --- layout ----------------------------------------------- */
+  --rail: 264px;
+  --page-max: 1440px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-base: 1ms;
+    --t-slow: 1ms;
+  }
+}

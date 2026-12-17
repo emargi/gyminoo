@@ -1,0 +1,141 @@
+.ring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-6);
+}
+
+.ring__dial {
+  position: relative;
+  flex: none;
+  width: 160px;
+  height: 160px;
+}
+
+.ring__svg {
+  width: 160px;
+  height: 160px;
+  /* no drop-shadow filter: the ring re-renders on every keystroke in
+     the builder, and a filter forces a full re-rasterize each time.
+     On this dark panel the shadow was invisible anyway. */
+}
+
+.ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.ring__kcal {
+  font-size: var(--fs-26);
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.25;
+}
+
+.ring__kcal.is-over {
+  color: var(--warn);
+}
+
+.ring__unit {
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+.ring__target {
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.ring__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.ring__legend li {
+  display: grid;
+  grid-template-columns: 8px 68px minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.ring__meter {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.ring__meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width var(--t-slow) var(--ease);
+}
+
+.ring__meter-fill--p {
+  background: var(--brand);
+}
+.ring__meter-fill--c {
+  background: var(--ok);
+}
+.ring__meter-fill--f {
+  background: var(--violet);
+}
+
+.ring__meter-fill.is-over {
+  background: var(--warn);
+}
+
+.ring__key {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.ring__key--p {
+  background: var(--brand);
+}
+.ring__key--c {
+  background: var(--ok);
+}
+.ring__key--f {
+  background: var(--violet);
+}
+
+.ring__name {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.ring__val {
+  font-size: var(--fs-13);
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.ring__of {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+@media (max-width: 560px) {
+  .ring {
+    justify-content: center;
+    gap: var(--s-4);
+  }
+  .ring__legend {
+    width: 100%;
+    max-width: none;
+  }
+}

@@ -1,0 +1,108 @@
+.pcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  transition:
+    transform var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease),
+    background var(--t-base) var(--ease);
+  min-height: 168px;
+}
+
+.pcard:hover {
+  transform: translateY(-2px);
+  border-color: var(--hairline-3);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.115) 0%,
+    rgba(255, 255, 255, 0.05) 46%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+}
+
+.pcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.pcard__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 99px;
+  font-size: var(--fs-11);
+}
+
+.pcard__badge.is-w {
+  color: #ffc3a8;
+  background: rgba(255, 122, 69, 0.13);
+  border: 1px solid rgba(255, 122, 69, 0.22);
+}
+
+.pcard__badge.is-n {
+  color: #8ff0c4;
+  background: rgba(47, 208, 138, 0.11);
+  border: 1px solid rgba(47, 208, 138, 0.2);
+}
+
+.pcard__time {
+  font-size: var(--fs-11);
+}
+
+.pcard__title {
+  font-size: var(--fs-16);
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pcard__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-13);
+  color: var(--text-3);
+  flex-wrap: wrap;
+}
+
+.pcard__sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--text-3);
+  opacity: 0.6;
+}
+
+.pcard__foot {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--hairline);
+}
+
+.pcard__stat {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.pcard__arrow {
+  color: var(--text-3);
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.pcard:hover .pcard__arrow {
+  color: var(--brand);
+  transform: translateX(-3px);
+}

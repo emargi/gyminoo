@@ -1,0 +1,284 @@
+/* ============================================================
+   The rail. In RTL it sits on the right, which is where a
+   Persian reader looks first.
+   ============================================================ */
+
+.rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--s-6) var(--s-4);
+  border-radius: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--hairline);
+  background: linear-gradient(
+    200deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow: none;
+  z-index: 20;
+}
+
+.rail::before {
+  display: none;
+}
+
+.rail__brand {
+  padding-inline: var(--s-2);
+  padding-block: var(--s-1) var(--s-2);
+}
+
+/* --- nav --------------------------------------------------- */
+
+.rail__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rail__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding-inline: var(--s-3);
+  border-radius: var(--r-xs);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.rail__link:hover {
+  background: var(--glass-1);
+  color: var(--text-1);
+}
+
+.rail__link.is-active {
+  background: var(--glass-2);
+  color: var(--text-1);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+}
+
+/* the active marker: a warm bar on the reading edge */
+.rail__link.is-active::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.rail__icon {
+  color: var(--text-3);
+  flex: none;
+}
+
+.rail__link.is-active .rail__icon,
+.rail__link:hover .rail__icon {
+  color: var(--text-1);
+}
+
+.rail__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail__count {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+/* --- new plan ---------------------------------------------- */
+
+.rail__new {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.rail__new-label {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  padding-inline: var(--s-3);
+  margin-bottom: var(--s-1);
+}
+
+.rail__action {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 36px;
+  padding-inline: var(--s-3);
+  border-radius: var(--r-xs);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  border: 1px dashed var(--hairline-2);
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.rail__action:hover {
+  background: var(--glass-2);
+  border-color: rgba(255, 122, 69, 0.45);
+  color: var(--text-1);
+}
+
+.rail__action svg {
+  color: var(--brand);
+}
+
+/* --- foot -------------------------------------------------- */
+
+.rail__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-inline: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--hairline);
+  min-height: 64px;
+}
+
+.rail__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  background: rgba(255, 122, 69, 0.14);
+  border: 1px solid rgba(255, 122, 69, 0.28);
+  color: #ffc3a8;
+  flex: none;
+}
+
+.rail__who {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.rail__name {
+  font-size: var(--fs-13);
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail__phone {
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  letter-spacing: 0.02em;
+}
+
+.rail__signout {
+  flex: none;
+  color: var(--text-3);
+}
+
+.rail__signout:hover {
+  color: var(--text-1);
+}
+
+.rail__guest {
+  flex: 1;
+  min-width: 0;
+}
+
+.rail__signin {
+  flex: none;
+}
+
+.rail__toggle,
+.rail__scrim {
+  display: none;
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+
+@media (max-width: 1080px) {
+  .rail {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform var(--t-base) var(--ease-out);
+    border-inline-start: 1px solid var(--hairline-2);
+    box-shadow: -30px 0 60px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  /* in RTL the reading edge is the right, so it slides in from there */
+  [dir="rtl"] .rail {
+    transform: translateX(100%);
+    box-shadow: 30px 0 60px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  .rail.is-open {
+    transform: translateX(0);
+  }
+
+  .rail__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: var(--s-4);
+    inset-inline-start: var(--s-4);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-sm);
+    background: var(--glass-3);
+    border: 1px solid var(--hairline-2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--text-1);
+    z-index: 40;
+  }
+
+  /* while the rail is open, move the toggle to the rail's inner edge
+     so it stops sitting on top of the logo */
+  .rail__toggle.is-open {
+    inset-inline-start: calc(280px - 40px - var(--s-4));
+  }
+
+  .rail__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.6);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 15;
+  }
+
+  .app__main {
+    padding-top: var(--s-9);
+  }
+}

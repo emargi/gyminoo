@@ -1,0 +1,35 @@
+# --- secrets / env ---
+.env
+*.env
+!*.env.example
+
+# --- python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- node ---
+node_modules/
+dist/
+
+# --- logs & local junk ---
+*.log
+server.err.log
+server.out.log
+dev.log
+preview.log
+cookies.txt
+signup.json
+otp.json
+plan.json
+c2.txt
+
+# --- django ---
+staticfiles/
+
+# --- editor / os ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

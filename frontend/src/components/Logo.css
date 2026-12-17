@@ -1,0 +1,20 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__mark {
+  border-radius: 26%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 10px 24px -14px rgba(0, 0, 0, 0.9);
+  flex: none;
+}
+
+.logo__word {
+  font-size: var(--fs-18);
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0;
+}

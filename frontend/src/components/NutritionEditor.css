@@ -1,0 +1,241 @@
+.neditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.nmeal {
+  border-radius: var(--r-lg);
+  padding: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  /* a meal card is a self-contained panel: contain its layout and paint
+     so editing one card does not invalidate the rest of the list */
+  contain: layout paint style;
+}
+
+.nmeal__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-inline: var(--s-2);
+}
+
+.nmeal__title {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: var(--fs-15);
+  font-weight: 500;
+  color: var(--text-1);
+  min-width: 0;
+  flex: 1;
+  border-radius: var(--r-xs);
+}
+
+.nmeal__title:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 122, 69, 0.4);
+  padding-inline: 4px;
+}
+
+.nmeal__time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding-inline: 8px;
+  border-radius: var(--r-xs);
+  background: var(--glass-1);
+  border: 1px solid var(--hairline);
+  color: var(--text-3);
+  flex: none;
+}
+
+.nmeal__time-input {
+  background: none;
+  border: 0;
+  width: 52px;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.nmeal__time-input:focus {
+  outline: none;
+  color: var(--text-1);
+}
+
+.nmeal__kcal {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  flex: none;
+}
+
+/* --- food rows --------------------------------------------- */
+
+.nmeal__table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nfood {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.8fr) minmax(80px, 1fr) 68px 68px 84px 68px 30px;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 4px;
+  border-radius: var(--r-sm);
+  background: rgba(6, 10, 22, 0.24);
+  border: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.nfood:hover {
+  border-color: var(--hairline);
+}
+
+.nfood--head {
+  background: none;
+  border: 0;
+  padding-block: 0;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+.nfood--head span:nth-child(n + 3) {
+  text-align: center;
+}
+
+.nfood .input {
+  min-height: 34px;
+  height: 34px;
+  font-size: var(--fs-13);
+  padding-inline: var(--s-2);
+}
+
+.nfood__num {
+  text-align: center;
+}
+
+.nfood__del {
+  color: var(--text-3);
+}
+
+.nfood__del:hover {
+  color: #ffb3b3;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+/* --- foot -------------------------------------------------- */
+
+.nmeal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--hairline);
+}
+
+.nmeal__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: var(--s-3);
+  border-radius: var(--r-xs);
+  border: 1px dashed var(--hairline-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
+}
+
+.nmeal__add:hover {
+  border-color: rgba(255, 122, 69, 0.45);
+  color: var(--text-1);
+  background: var(--glass-1);
+}
+
+.nmeal__add svg {
+  color: var(--brand);
+}
+
+.nmeal__add--meal {
+  height: 46px;
+  justify-content: center;
+  background: var(--glass-1);
+  font-size: var(--fs-13);
+}
+
+.nmeal__macros {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.nmeal__dot {
+  width: 2px;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .nfood {
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: var(--s-2);
+  }
+  .nfood--head,
+  .nfood__del {
+    display: none;
+  }
+  .nfood__name {
+    grid-column: 1 / -1;
+  }
+  .nmeal__head {
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .nmeal__title {
+    flex-basis: 100%;
+  }
+}
+
+/* The meals list can sit in a narrow column beside the macro ring,
+   so it has to respond to its own width, not the viewport's. */
+.nmeals {
+  container-type: inline-size;
+}
+
+@container (max-width: 620px) {
+  .nfood {
+    grid-template-columns: minmax(0, 1fr) 62px 46px 42px 50px 42px 26px;
+    gap: 4px;
+  }
+  .nfood--head {
+    font-size: var(--fs-11);
+  }
+}
+
+@container (max-width: 460px) {
+  .nfood {
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: var(--s-2);
+  }
+  .nfood--head,
+  .nfood__del {
+    display: none;
+  }
+  .nfood__name {
+    grid-column: 1 / -1;
+  }
+}

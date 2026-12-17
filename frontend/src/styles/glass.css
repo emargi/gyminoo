@@ -1,0 +1,218 @@
+/* ============================================================
+   The room. Glass only reads as glass when there is light
+   behind it, so this is not decoration: it is the material's
+   other half. Kept dark and near-neutral — the pools are
+   accents the blur picks up, not a colour wash.
+   ============================================================ */
+
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #06080f;
+  overflow: hidden;
+}
+
+.room::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background:
+    /* warm sodium light, low right — the one warm source */
+    radial-gradient(
+      40% 46% at 78% 96%,
+      rgba(255, 122, 69, 0.34) 0%,
+      rgba(255, 122, 69, 0.1) 40%,
+      transparent 68%
+    ),
+    /* green LED, upper left */
+    radial-gradient(
+      34% 40% at 4% 2%,
+      rgba(47, 208, 138, 0.16) 0%,
+      rgba(47, 208, 138, 0.04) 44%,
+      transparent 70%
+    ),
+    /* violet, upper right */
+    radial-gradient(
+      44% 48% at 96% 8%,
+      rgba(124, 92, 255, 0.24) 0%,
+      rgba(124, 92, 255, 0.06) 46%,
+      transparent 72%
+    ),
+    /* the room itself: dark indigo, barely blue */
+    linear-gradient(158deg, #0a1020 0%, #06080f 54%, #080b16 100%);
+  /* No filter: blur() here. These are already soft radial gradients,
+     so a 40px blur of a full-viewport layer was invisible and cost a
+     filter pass on every frame. The look is identical without it. */
+}
+
+/* A broad, cool source behind the content column. Without it the
+   panels sit on the darkest part of the room and the blur has
+   nothing to refract, which is what makes glass read as flat paint. */
+.room__fill {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      50% 44% at 48% 30%,
+      rgba(130, 160, 230, 0.22) 0%,
+      rgba(90, 120, 190, 0.09) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      34% 30% at 20% 66%,
+      rgba(255, 122, 69, 0.13) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      30% 28% at 84% 54%,
+      rgba(47, 208, 138, 0.09) 0%,
+      transparent 74%
+    );
+}
+
+/* a shaft of light from the top, so panels have a gradient to
+   catch rather than a flat field */
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    /* a bright diagonal streak crossing the content column */
+    linear-gradient(
+      108deg,
+      transparent 18%,
+      rgba(150, 180, 255, 0.075) 34%,
+      rgba(190, 210, 255, 0.11) 42%,
+      rgba(150, 180, 255, 0.06) 50%,
+      transparent 66%
+    ),
+    linear-gradient(
+      196deg,
+      rgba(255, 255, 255, 0.075) 0%,
+      rgba(255, 255, 255, 0.02) 20%,
+      transparent 44%
+    ),
+    /* structure behind the glass — this is what the blur softens,
+       and without it a frosted panel reads as flat paint */
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    68px 68px,
+    68px 68px;
+  mask-image: radial-gradient(92% 88% at 46% 30%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    92% 88% at 46% 30%,
+    #000 0%,
+    transparent 100%
+  );
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.028;
+  /* no mix-blend-mode: overlay here. A viewport-sized blended layer
+     forces the compositor to re-blend the whole page on every scroll
+     frame. At 2.8% the noise reads the same without it. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   Liquid glass material
+   ============================================================ */
+
+.glass {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.038) 44%,
+    rgba(255, 255, 255, 0.062) 100%
+  );
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 48px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* the specular rim: bright along the top edge, fading down the
+   sides, catching again at the bottom — how a real pane behaves */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    162deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.08) 24%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* a slow sheen that drifts across the surface.
+   Animated on transform, not background-position: the gradient is
+   painted once and the layer is only moved, so the compositor does
+   the work instead of the paint thread. The layer is 3x the card
+   wide and the card clips it, which is what background-size did.
+   Physical left/right on purpose: a decorative sweep has no
+   reading direction, and translateX stays predictable in RTL. */
+.glass--sheen {
+  overflow: hidden;
+}
+
+.glass--sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 300%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.075) 46%,
+    transparent 58%
+  );
+  will-change: transform;
+  animation: sheen 16s var(--ease) infinite;
+}
+
+@keyframes sheen {
+  0%,
+  100% {
+    transform: translateX(-55%);
+  }
+  50% {
+    transform: translateX(-5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass--sheen::after {
+    animation: none;
+  }
+}

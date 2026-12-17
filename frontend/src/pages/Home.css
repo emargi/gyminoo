@@ -1,0 +1,182 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.home__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding-top: var(--s-2);
+}
+
+.home__sub {
+  max-width: 46ch;
+}
+
+.home__actions {
+  display: flex;
+  gap: var(--s-2);
+  flex: none;
+}
+
+/* --- stats ------------------------------------------------- */
+
+.home__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+}
+
+.stat__label {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.stat__value {
+  font-size: var(--fs-32);
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.3;
+}
+
+.stat__meta {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+/* --- the two doors ----------------------------------------- */
+
+.home__doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-xl);
+  transition:
+    transform var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+}
+
+.door:hover {
+  transform: translateY(-3px);
+  border-color: var(--hairline-3);
+}
+
+.door__top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.door__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  flex: none;
+}
+
+.door__icon--w {
+  color: #ffc3a8;
+  background: rgba(255, 122, 69, 0.14);
+  border: 1px solid rgba(255, 122, 69, 0.26);
+}
+
+.door__icon--n {
+  color: #8ff0c4;
+  background: rgba(47, 208, 138, 0.12);
+  border: 1px solid rgba(47, 208, 138, 0.24);
+}
+
+.door__text {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  line-height: 1.85;
+  max-width: 42ch;
+}
+
+.door__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: auto;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.door__stat {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.door__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-13);
+  color: var(--text-1);
+  flex: none;
+}
+
+.door__go svg {
+  color: var(--brand);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.door:hover .door__go svg {
+  transform: translateX(-4px);
+}
+
+/* --- recent ------------------------------------------------ */
+
+.home__recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.home__section-head {
+  align-items: baseline;
+}
+
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s-3);
+}
+
+@media (max-width: 860px) {
+  .home__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-4);
+  }
+  .home__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home__doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home__actions {
+    flex-wrap: wrap;
+  }
+}

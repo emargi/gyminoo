@@ -1,0 +1,43 @@
+.plates {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.plates__bar {
+  height: 2px;
+  width: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  flex: none;
+}
+
+.plates__stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.plates__plate {
+  width: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  transition:
+    background var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease);
+}
+
+.plates--md .plates__plate {
+  height: 14px;
+}
+
+.plates--sm .plates__plate {
+  height: 11px;
+  width: 3px;
+}
+
+.plates__plate.is-done {
+  background: linear-gradient(180deg, var(--brand-soft), var(--brand));
+  box-shadow: 0 0 10px -2px rgba(255, 122, 69, 0.7);
+}

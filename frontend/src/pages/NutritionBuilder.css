@@ -1,0 +1,37 @@
+.nut__targets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.nut__ring {
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+}
+
+/* the ring is a summary, so it sits beside the meals rather than
+   stretching a full-width card around a 160px graphic */
+.nut__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+@media (min-width: 1080px) {
+  .nut__summary {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+  .nut__ring {
+    position: sticky;
+    top: var(--s-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .nut__targets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

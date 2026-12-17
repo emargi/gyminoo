@@ -1,0 +1,115 @@
+.lib {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.lib__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+}
+
+.lib__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.lib__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lib__search-icon {
+  position: absolute;
+  inset-inline-start: var(--s-3);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.lib__search-input {
+  width: 280px;
+  padding-inline-start: var(--s-8);
+  font-size: var(--fs-13);
+}
+
+.lib__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: var(--s-3);
+  align-content: start;
+}
+
+/* one card alone in a wide grid looks like a mistake, so the grid
+   stops stretching once there are only a couple of plans */
+.lib__grid:has(> :nth-child(-n + 2):last-child) {
+  grid-template-columns: repeat(auto-fill, minmax(272px, 380px));
+  justify-content: start;
+}
+
+.lib__empty {
+  border-radius: var(--r-lg);
+}
+
+@media (max-width: 640px) {
+  .lib__search-input {
+    width: 100%;
+  }
+  .lib__search {
+    flex: 1;
+    min-width: 0;
+  }
+  .lib__tools {
+    width: 100%;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 168px;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  border-style: dashed;
+  border-color: var(--hairline-2);
+  text-align: center;
+  transition:
+    border-color var(--t-base) var(--ease),
+    background var(--t-base) var(--ease);
+}
+
+.tile:hover {
+  border-color: var(--brand);
+  background: rgba(255, 122, 69, 0.05);
+}
+
+.tile__plus {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 99px;
+  color: var(--brand-soft);
+  background: rgba(255, 122, 69, 0.12);
+  border: 1px solid rgba(255, 122, 69, 0.24);
+}
+
+.tile__title {
+  font-size: var(--fs-14);
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.tile__hint {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  line-height: 1.7;
+}

@@ -1,0 +1,276 @@
+.weditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.wday {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: border-color var(--t-base) var(--ease);
+}
+
+.wday.is-open {
+  border-color: var(--hairline-2);
+}
+
+.wday__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-2);
+}
+
+.wday__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-xs);
+}
+
+.wday__index {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-xs);
+  background: var(--glass-2);
+  border: 1px solid var(--hairline);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  flex: none;
+}
+
+.wday.is-open .wday__index {
+  background: rgba(255, 122, 69, 0.14);
+  border-color: rgba(255, 122, 69, 0.3);
+  color: #ffc3a8;
+}
+
+.wday__names {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.wday__title {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: var(--fs-15);
+  font-weight: 500;
+  color: var(--text-1);
+  width: 100%;
+  border-radius: var(--r-xs);
+}
+
+.wday__title:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 122, 69, 0.4);
+  padding-inline: 4px;
+}
+
+.wday__focus {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  width: 100%;
+  border-radius: var(--r-xs);
+}
+
+.wday__focus:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 122, 69, 0.35);
+  padding-inline: 4px;
+}
+
+.wday__count {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  flex: none;
+}
+
+.wday__body {
+  padding: 0 var(--s-3) var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s-3);
+}
+
+/* --- exercise rows ----------------------------------------- */
+
+.wex {
+  display: grid;
+  grid-template-columns: 14px minmax(140px, 2.2fr) 56px 84px minmax(80px, 1fr) 76px 30px;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border-radius: var(--r-sm);
+  background: rgba(6, 10, 22, 0.26);
+  border: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.wex:hover {
+  border-color: var(--hairline);
+}
+
+.wex--head {
+  background: none;
+  border: 0;
+  padding-block: 0;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+.wex--head span:nth-child(3),
+.wex--head span:nth-child(4),
+.wex--head span:nth-child(6) {
+  text-align: center;
+}
+
+.wex__grip {
+  color: var(--text-3);
+  opacity: 0.5;
+}
+
+.wex__num {
+  text-align: center;
+  padding-inline: 4px;
+}
+
+.wex__reps,
+.wex__load {
+  padding-inline: var(--s-2);
+}
+
+.wex__del {
+  color: var(--text-3);
+}
+
+.wex__del:hover {
+  color: #ffb3b3;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.wex__sub {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-top: 2px;
+}
+
+.wex__note {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  height: 30px;
+  font-size: var(--fs-12);
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+  padding-inline: var(--s-2);
+}
+
+.wex__note:hover {
+  border-color: var(--hairline);
+}
+
+/* --- add buttons ------------------------------------------- */
+
+.wday__add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 38px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--hairline-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
+}
+
+.wday__add:hover {
+  border-color: rgba(255, 122, 69, 0.45);
+  color: var(--text-1);
+  background: var(--glass-1);
+}
+
+.wday__add svg {
+  color: var(--brand);
+}
+
+.wday__add--day {
+  height: 46px;
+  background: var(--glass-1);
+}
+
+@media (max-width: 900px) {
+  .wex {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--s-2);
+    padding: var(--s-3);
+  }
+  .wex__grip,
+  .wex__del,
+  .wex--head {
+    display: none;
+  }
+  .wex__name {
+    grid-column: 1 / -1;
+  }
+
+  .wex__sub {
+    grid-column: 1 / -1;
+  }
+  .wday__count {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Exercise cells. On wide screens the column header carries the
+   label; once it is hidden the cell grows its own, because four
+   unlabeled number boxes are a guessing game.
+   ------------------------------------------------------------ */
+
+.wex__tag {
+  display: none;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+
+.wex__cell {
+  display: block;
+  min-width: 0;
+}
+
+.wex__cell > .input {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .wex__cell {
+    display: flex;
+    flex-direction: column;
+  }
+  .wex__tag {
+    display: block;
+  }
+}
